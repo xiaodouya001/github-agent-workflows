@@ -1,0 +1,46 @@
+{
+  // 启用 Copilot instruction files。
+  // 这样 VS Code / Copilot Chat 会读取仓库里的指令文件，例如：
+  // - .github/copilot-instructions.md
+  // - .github/instructions/*.instructions.md
+  "github.copilot.chat.codeGeneration.useInstructionFiles": true,
+
+  // 让 Copilot 在回答里显示“哪些 instructions 被应用了”。
+  // 对排查规则是否生效很有用；如果团队觉得提示太多，可以改成 false。
+  "chat.includeApplyingInstructions": true,
+
+  // 让 Copilot 在回答里显示“引用了哪些 instruction 文件”。
+  // 对新成员理解规则来源很有帮助。
+  "chat.includeReferencedInstructions": true,
+
+  // 允许 VS Code 识别仓库根目录的 AGENTS.md。
+  // 这个模板默认没有创建 AGENTS.md，但如果团队以后想兼容多个 AI coding 工具，可以添加。
+  "chat.useAgentsMdFile": true,
+
+  // 允许 VS Code 识别子目录里的 AGENTS.md。
+  // monorepo 里可以用它给不同子项目设置不同规则。
+  "chat.useNestedAgentsMdFiles": true,
+
+  // 当你只打开 monorepo 的子目录时，允许 VS Code 往父级 Git 仓库查找 customizations。
+  // 例如父级仓库有 .github/agents，而你只打开 apps/web。
+  "chat.useCustomizationsInParentRepositories": true,
+
+  // 指定 VS Code 到哪些目录查找 instruction files。
+  // true 表示启用该位置；false 表示明确不启用该位置。
+  "chat.instructionsFilesLocations": {
+    // 团队共享的仓库级 instructions，建议提交到 Git。
+    ".github/instructions": true,
+
+    // Claude 规则目录。这里默认关闭，避免无意混用另一套规则。
+    ".claude/rules": false,
+
+    // 用户个人的全局 instructions。保留开启，方便个人补充自己的工作习惯。
+    "~/.copilot/instructions": true
+  },
+
+  // 指定 VS Code 到哪些目录查找 prompt files。
+  // 这个模板把 slash prompt 放在 .github/prompts。
+  "chat.promptFilesLocations": {
+    ".github/prompts": true
+  }
+}
